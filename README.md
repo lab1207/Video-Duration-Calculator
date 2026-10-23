@@ -1,5 +1,5 @@
 <div align="center">
-  <img src="assets/icon.svg" width="68" height="68" alt="Reel Length mark" />
+  <img src="https://video-duration-calculator.pages.dev/readme/icon.png" width="68" height="68" alt="Reel Length mark" />
   <h1>Reel Length</h1>
   <p><em>Know the runtime before the render.</em></p>
   <p><strong>A local, batch video duration calculator for the cutting room.</strong><br />
@@ -9,18 +9,17 @@
   <p>
     <a href="https://video-duration-calculator.pages.dev/"><img src="https://img.shields.io/badge/live-video--duration--calculator.pages.dev-c2411f?style=flat-square" alt="Live site" /></a>
     <a href="LICENSE"><img src="https://img.shields.io/badge/license-GPL--3.0--or--later-c2411f?style=flat-square" alt="GPL-3.0-or-later license" /></a>
-    <a href="https://github.com/lab1207/Video-Duration-Calculator/stargazers"><img src="https://img.shields.io/github/stars/lab1207/Video-Duration-Calculator?style=flat-square&color=c2411f" alt="GitHub stars" /></a>
   </p>
 
-  <p><sub>If this saves you a spreadsheet afternoon, a star helps.</sub></p>
+  <p><sub>A local desk for runtime questions.</sub></p>
 </div>
 
 <br />
 
-<img src="assets/preview-desktop.webp" alt="Reel Length desktop interface with a loaded batch and runtime totals" />
+<img src="https://video-duration-calculator.pages.dev/readme/preview-desktop.webp" alt="Reel Length desktop interface with a loaded batch and runtime totals" />
 
 <p align="center">
-  <img src="assets/preview-mobile.webp" width="310" alt="Reel Length mobile interface" />
+  <img src="https://video-duration-calculator.pages.dev/readme/preview-mobile.webp" width="310" alt="Reel Length mobile interface" />
 </p>
 
 <p align="center"><sub>A local test batch. The file names and durations are real metadata from the browser session; nothing was uploaded.</sub></p>
