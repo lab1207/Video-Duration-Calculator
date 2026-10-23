@@ -9,7 +9,6 @@
   <p>
     <a href="https://video-duration-calculator.pages.dev/"><img src="https://img.shields.io/badge/live-video--duration--calculator.pages.dev-c2411f?style=flat-square" alt="Live site" /></a>
     <a href="LICENSE"><img src="https://img.shields.io/badge/license-GPL--3.0--or--later-c2411f?style=flat-square" alt="GPL-3.0-or-later license" /></a>
-    <a href="https://github.com/lab1207/Video-Duration-Calculator/actions/workflows/ci.yml"><img src="https://github.com/lab1207/Video-Duration-Calculator/actions/workflows/ci.yml/badge.svg?branch=main" alt="CI status" /></a>
     <a href="https://github.com/lab1207/Video-Duration-Calculator/stargazers"><img src="https://img.shields.io/github/stars/lab1207/Video-Duration-Calculator?style=flat-square&color=c2411f" alt="GitHub stars" /></a>
   </p>
 
