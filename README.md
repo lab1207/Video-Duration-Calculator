@@ -1,245 +1,117 @@
 <div align="center">
+  <img src="assets/icon.svg" width="68" height="68" alt="Reel Length mark" />
+  <h1>Reel Length</h1>
+  <p><em>Know the runtime before the render.</em></p>
+  <p><strong>A local, batch video duration calculator for the cutting room.</strong><br />
+  Drop a folder of clips, read container metadata, and get the total, average, longest clip, timeline, and a clean CSV.<br />
+  The files stay in the browser. No upload, no backend, no API key.</p>
 
-# 🎥 Video Duration Calculator
+  <p>
+    <a href="https://video-duration-calculator.pages.dev/"><img src="https://img.shields.io/badge/live-video--duration--calculator.pages.dev-c2411f?style=flat-square" alt="Live site" /></a>
+    <a href="LICENSE"><img src="https://img.shields.io/badge/license-GPL--3.0--or--later-c2411f?style=flat-square" alt="GPL-3.0-or-later license" /></a>
+    <a href="https://github.com/lab1207/Video-Duration-Calculator/actions/workflows/ci.yml"><img src="https://github.com/lab1207/Video-Duration-Calculator/actions/workflows/ci.yml/badge.svg?branch=main" alt="CI status" /></a>
+    <a href="https://github.com/lab1207/Video-Duration-Calculator/stargazers"><img src="https://img.shields.io/github/stars/lab1207/Video-Duration-Calculator?style=flat-square&color=c2411f" alt="GitHub stars" /></a>
+  </p>
 
-### Fast, privacy-first video duration calculation using a custom MP4 binary parser, browser metadata, and an optional AI fallback.
-
-<p>
-  <a href="https://github.com/lab1207/Video-Duration-Calculator">
-    
-  </a>
-  <img src="https://img.shields.io/badge/React-20232A?style=for-the-badge&logo=react&logoColor=61DAFB" />
-  <img src="https://img.shields.io/badge/TypeScript-3178C6?style=for-the-badge&logo=typescript&logoColor=white" />
-  <img src="https://img.shields.io/badge/Vite-646CFF?style=for-the-badge&logo=vite&logoColor=white" />
-  <img src="https://img.shields.io/badge/Gemini-AI-blue?style=for-the-badge" />
-  <img src="https://img.shields.io/badge/License-MIT-green?style=for-the-badge" />
-</p>
-
-<p>
-
-Fast • Browser-Based • Privacy First • Open Source
-
-</p>
-
-<p>
-
-<a href="#-features">Features</a> •
-<a href="#-preview">Preview</a> •
-<a href="#-how-it-works">How it Works</a> •
-<a href="#-installation">Installation</a> •
-<a href="#-privacy">Privacy</a>
-
-</p>
-
+  <p><sub>If this saves you a spreadsheet afternoon, a star helps.</sub></p>
 </div>
 
----
+<br />
 
-# 📸 Preview
-
-<img width="1915" height="903" alt="demo dashbaord" src="https://github.com/user-attachments/assets/2bca10b9-b594-4e30-b37b-609aa00f53f4" />
-
+<img src="assets/preview-desktop.webp" alt="Reel Length desktop interface with a loaded batch and runtime totals" />
 
 <p align="center">
-
-<img src="./preview.gif" width="100%"/>
-
+  <img src="assets/preview-mobile.webp" width="310" alt="Reel Length mobile interface" />
 </p>
 
----
+<p align="center"><sub>A local test batch. The file names and durations are real metadata from the browser session; nothing was uploaded.</sub></p>
 
-# ✨ Features
+## The idea
 
-| Feature | Description |
-|---------|-------------|
-| ⚡ Fast MP4 Binary Parser | Reads MP4 metadata directly without decoding the video. |
-| 📁 Batch Processing | Process multiple videos with drag & drop support. |
-| 🎬 Multi-stage Detection | Binary parser → Browser Metadata → AI Fallback. |
-| 📊 Duration Statistics | Calculate total and average duration instantly. |
-| 🤖 Optional AI Fallback | Uses Gemini only when local detection fails. |
-| 🔒 Privacy First | Files remain on your device whenever possible. |
-| 💻 Browser Based | No installation required. |
+The question is usually simple: *how long is this cut?* The job gets awkward when the answer is spread across a folder of exports, a file manager, and a calculator.
 
----
+Reel Length is a manifest for that question. It reads the duration of each clip in the browser, keeps the batch together, and makes the totals easy to copy or export. It does not play, transcode, or upload the media.
 
-## Why?
+## What it does
 
-Most online video duration calculators require uploading videos to a server.
+- **Batch input:** drag and drop or choose up to 200 video files; duplicates are skipped.
+- **Duration reads:** parse the ISO BMFF/MP4 container directly (`mvhd`), then fall back to the browser's metadata reader when the container is not readable.
+- **Batch totals:** total runtime, average clip, longest clip, shortest clip, and the number of readable files.
+- **Timeline:** a proportional strip that shows each clip's share of the total.
+- **Manifest:** file name, format, size, duration, and duration source.
+- **Export:** download a CSV or copy a plain-text summary.
+- **Responsive:** the same desk on desktop and a narrow edit bay on mobile.
 
-This project processes videos locally whenever possible using a custom MP4 binary parser.
+Supported input is intentionally broad: `MP4`, `M4V`, `MOV`, `WebM`, `Ogg`, and other formats the browser can attach to a `<video>` element. The direct container reader is used for MP4-family files; everything else relies on browser metadata.
 
-This makes duration detection significantly faster while keeping your videos private.
-
----
-
-# 🚀 How it Works
-
-The application follows a three-stage detection pipeline.
-
-```text
-       [ Upload Video Files ]
-                 │
-                 ▼
-    ┌─────────────────────────┐
-    │  1. Binary MP4 Parser   │ ──(Success)──► [ Display Results ✅ ]
-    └─────────────────────────┘
-                 │
-             (Failed)
-                 │
-                 ▼
-    ┌─────────────────────────┐
-    │ 2. HTML5 Metadata API   │ ──(Success)──► [ Display Results ✅ ]
-    └─────────────────────────┘
-                 │
-             (Failed)
-                 │
-                 ▼
-    ┌─────────────────────────┐
-    │ 3. Gemini AI Fallback   │ ──(Success)──► [ Display Results ✅ ]
-    └─────────────────────────┘
-```
-
-The majority of MP4 files are processed locally using the custom binary parser, making the application extremely fast while keeping videos on your device.
-
----
-
-# 🛠 Technology Stack
-
-| Category | Technologies |
-|----------|--------------|
-| Frontend | React |
-| Language | TypeScript |
-| Build Tool | Vite |
-| Local Processing | HTML5 Video API |
-| Binary Parsing | Custom MP4 Parser |
-| AI (Optional) | Google Gemini |
-
----
-
-# 📂 Project Structure
-
-```text
-src/
-│
-├── components/
-│
-├── utils/
-│   ├── mp4Parser.ts
-│   ├── videoProcessor.ts
-│   └── timeFormatter.ts
-│
-├── types.ts
-├── App.tsx
-└── main.tsx
-```
-
----
-
-# 📦 Installation
-
-Clone the repository
-
-```bash
-git clone https://github.com/lab1207/Video-Duration-Calculator.git
-```
-
-Enter the project
-
-```bash
-cd Video-Duration-Calculator
-```
-
-Install dependencies
+## Run it locally
 
 ```bash
 npm install
-```
-
-Create a `.env` file
-
-```env
-GEMINI_API_KEY=YOUR_GEMINI_API_KEY
-```
-
-> Get your free API key from Google AI Studio:
->
-> https://aistudio.google.com/app/apikey
-
-Run the development server
-
-```bash
 npm run dev
 ```
 
-Build for production
+Open the printed Vite URL, then drop in a few clips. This is a static app, so no local Functions process is needed.
 
 ```bash
 npm run build
 ```
 
-Preview production build
+The production output is written to `dist/`.
+
+## Deploy
+
+The build is static and can be hosted on Vercel, Cloudflare Pages, or any static host. This repository is set up for Cloudflare Pages:
 
 ```bash
-npm run preview
+npm run build
+npx wrangler pages deploy dist --project-name video-duration-calculator
 ```
 
----
+`wrangler.toml` points Pages at `./dist`. There are no secrets or bindings. On Vercel, import the repository and accept the Vite defaults.
 
-# 🔑 Environment Variables
+## How duration is read
 
-| Variable | Required | Description |
-|----------|:--------:|-------------|
-| `GEMINI_API_KEY` | Optional | Enables the AI fallback used only when local video duration detection fails. |
+1. **Container metadata (preferred):** `src/lib/mp4.ts` walks the MP4 box tree to the `moov`/`mvhd` box and converts the movie timescale and duration into seconds. This avoids loading the whole file into memory for a metadata question.
+2. **Browser metadata (fallback):** `src/lib/video.ts` attaches the file to a temporary `<video preload="metadata">` element and reads `duration` from the `loadedmetadata` event.
+3. **Unreadable clips:** a file that has no readable duration stays in the manifest with an "unreadable" state; it is not silently counted as zero.
 
----
+Some files legitimately produce no duration: fragmented or unusual containers, files with missing headers, DRM-protected media, or codecs the browser does not support. The source column tells you which path produced the number.
 
-# 🔒 Privacy
+## Privacy
 
-This application is designed to process videos locally whenever possible.
+- The selected files never leave the browser. There is no upload endpoint.
+- The app does not use `fetch` for media, has no account system, and has no analytics.
+- The only third-party request in the default build is the Google Fonts stylesheet.
+- File names and sizes are rendered locally and are not stored after a refresh.
 
-Processing order:
+## Limits
 
-1. Custom MP4 Binary Parser
-2. Browser Metadata
-3. Google Gemini AI (Optional)
+- This is a duration reader, not a media inspector or transcoder.
+- Browser codec support varies. A clip the browser cannot decode may still have a readable MP4 header; the reverse can also happen.
+- Duration is not a guarantee of playable frames. Variable-frame-rate and edit-list quirks can make the container duration differ from the creative cut.
+- Very large batches depend on the device's memory and the number of metadata reads. The manifest is capped at 200 files.
+- CSV export is a convenience for planning, not a substitute for a delivery spec.
 
-If you do not provide a `GEMINI_API_KEY`, the application will continue working normally for supported video formats. Only the optional AI fallback will be unavailable.
+## Tech
 
----
+- React 19 + Vite 7
+- TypeScript
+- Custom CSS, no UI framework
+- No runtime dependencies beyond React
+- Cloudflare Pages for the static deployment
 
-# 🌍 Browser Support
+## Contributing
 
-- ✅ Chrome
-- ✅ Edge
-- ✅ Firefox
-- ✅ Safari
+Small, focused changes are welcome. Read [CONTRIBUTING.md](CONTRIBUTING.md) and [SECURITY.md](SECURITY.md) before opening a pull request.
 
----
+```bash
+npm ci
+npm run build
+```
 
-# 🗺 Roadmap
+Please do not attach real unreleased footage to an issue. A filename and a description of the container/codec are enough.
 
-- [ ] Folder Upload
-- [ ] Recursive Directory Scanning
-- [ ] Parallel Processing Queue
-- [ ] CSV Export
-- [ ] Excel Export
-- [ ] JSON Export
-- [ ] Additional Video Format Support
-- [ ] Progress Indicators
-- [ ] Offline Mode (PWA)
-- [ ] File Search & Filtering
+## License
 
----
-
-# 🤝 Contributing
-
-Contributions, issues, and feature requests are welcome.
-
-Feel free to open an issue or submit a pull request.
-
----
-
-# 📄 License
-
-This project is licensed under the MIT License.
-
+GPL-3.0-or-later. See [LICENSE](LICENSE).
